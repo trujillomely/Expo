@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+    --dorado: #f2bf4a;
+    --dorado-hover: #e1a82b;
+    --trans: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --lino-puro: #f1ebe1;
+    --carbon-oxford: #1c1c1e;
+    --gris-pizarra: #4a4a52;
+    --siena-tostada: #8c7b6e;
+    --footer-bg: #1c1b19;
+    --footer-surface: rgba(255,255,255,.04);
+    --footer-border: rgba(255,255,255,.08);
+    --footer-muted: rgba(255,255,255,.46);
+    --footer-text: rgba(255,255,255,.78);
+    --footer-heading: #ffffff;
+}
+
+/* ─── Footer base ─────────────────────────────────────── */
+.site-footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    font-family: var(--font-body);
+    padding: 4.5rem 0 0;
+}
+
+.site-footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ─── Grid ────────────────────────────────────────────── */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.4fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--footer-border);
+}
+
+/* ─── Brand column ────────────────────────────────────── */
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1.6rem;
+    text-decoration: none;
+}
+
+.footer-logo img {
+    display: block;
+    max-width: 200px;
+    max-height: 54px;
+    object-fit: contain;
+    width: auto;
+    /* invert logo for dark bg if it's dark-colored */
+    filter: brightness(0) invert(1);
+    opacity: .92;
+}
+
+.footer-brand .footer-tagline {
+    color: var(--dorado);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 1rem;
+}
+
+.footer-brand p {
+    color: var(--footer-muted);
+    font-size: .93rem;
+    line-height: 1.75;
+    margin: 0;
+    max-width: 300px;
+}
+
+/* ─── Column headings ─────────────────────────────────── */
+.footer-column h3 {
+    color: var(--footer-heading);
+    font-family: var(--font-body);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+    padding-bottom: .85rem;
+    border-bottom: 1px solid var(--footer-border);
+}
+
+/* ─── Nav links ───────────────────────────────────────── */
+.footer-links {
+    display: grid;
+    gap: .85rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links li {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.footer-links li::before {
+    content: '';
+    width: .28rem;
+    height: .28rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--dorado);
+    opacity: .55;
+}
+
+.footer-links a {
+    color: var(--footer-text);
+    font-size: .94rem;
+    text-decoration: none;
+    transition: color var(--trans);
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+    color: var(--dorado);
+}
+
+/* ─── Contact list ────────────────────────────────────── */
+.footer-contact {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-contact li {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: .9rem;
+    align-items: flex-start;
+}
+
+.footer-contact svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: .16rem;
+    fill: var(--dorado);
+    opacity: .8;
+    flex-shrink: 0;
+}
+
+.footer-contact a,
+.footer-contact span {
+    color: var(--footer-text);
+    font-size: .92rem;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: color var(--trans);
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus {
+    color: var(--dorado);
+}
+
+/* ─── Social icons ────────────────────────────────────── */
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .5rem;
+}
+
+.footer-social a {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: .4rem;
+    background: var(--footer-surface);
+    border: 1px solid var(--footer-border);
+    color: var(--footer-text);
+    text-decoration: none;
+    transition: background var(--trans), border-color var(--trans), color var(--trans), transform var(--trans);
+}
+
+.footer-social a:hover,
+.footer-social a:focus {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--carbon-oxford);
+    transform: translateY(-2px);
+}
+
+.footer-social svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: currentColor;
+}
+
+/* ─── Bottom bar ──────────────────────────────────────── */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: var(--footer-muted);
+    font-size: .85rem;
+}
+
+.footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+}
+
+.footer-bottom-links a {
+    color: var(--footer-muted);
+    font-size: .85rem;
+    text-decoration: none;
+    transition: color var(--trans);
+}
+
+.footer-bottom-links a:hover,
+.footer-bottom-links a:focus {
+    color: var(--footer-text);
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 991.98px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 3rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .site-footer {
+        padding-top: 3rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .footer-logo img {
+        max-width: 180px;
+        max-height: 48px;
+    }
+
+    .footer-brand p {
+        max-width: none;
+    }
+
+    .footer-bottom-links {
+        gap: .75rem 1.25rem;
+    }
+}

@@ -1,0 +1,259 @@
+/* ==========================================
+   PALETA MERIDIAN SEGUROS
+========================================== */
+
+:root{
+    --taupe:#C7B6A8;
+    --charcoal:#4A4A52;
+    --cream:#F1EBE1;
+    --light:#F8F6F3;
+    --black:#1C1C1E;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.dir-hero{
+    background:var(--light);
+    padding:100px 0 80px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+.dir-kicker{
+    display:block;
+    font-size:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.3em;
+    color:var(--taupe);
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.dir-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4rem;
+    font-weight:700;
+    color:var(--charcoal);
+    margin-bottom:20px;
+}
+
+.dir-quote{
+    color:#7e766e;
+    font-size:1rem;
+    font-style:italic;
+    max-width:700px;
+    margin:auto;
+}
+
+/* ==========================================
+   SECCIÓN
+========================================== */
+
+.dir-section{
+    background:var(--light);
+    padding:70px 0;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.dir-heading{
+    margin-bottom:50px;
+    position:relative;
+}
+
+.dir-heading h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:3rem;
+    color:var(--charcoal);
+    margin:0;
+}
+
+.dir-heading::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-15px;
+    width:120px;
+    height:3px;
+    background:var(--taupe);
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.dir-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+/* ==========================================
+   TARJETA
+========================================== */
+
+.dir-card{
+    background:white;
+    border:none;
+    border-top:4px solid var(--charcoal);
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+}
+
+.dir-card:hover{
+    transform:translateY(-4px);
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.dir-card-logo{
+    background:var(--charcoal);
+    min-height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.dir-logo-img{
+    max-width:150px;
+    max-height:60px;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
+}
+
+.dir-logo-box{
+    width:80px;
+    height:80px;
+    background:var(--taupe);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    text-align:center;
+    font-size:.8rem;
+}
+
+/* ==========================================
+   CUERPO
+========================================== */
+
+.dir-card-body{
+    padding:25px;
+    text-align:center;
+}
+
+.dir-card-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--charcoal);
+    margin-bottom:10px;
+}
+
+.dir-card-slogan{
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    color:var(--taupe);
+    font-weight:600;
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+.dir-card-links{
+    margin-top:auto;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.dir-link{
+    background:var(--charcoal);
+    color:white;
+    text-decoration:none;
+    padding:12px 15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    transition:.3s;
+    font-size:.85rem;
+}
+
+.dir-link:hover{
+    background:var(--taupe);
+    color:white;
+}
+
+.dir-link i{
+    color:white;
+}
+
+/* ==========================================
+   CTA
+========================================== */
+
+.dir-cta{
+    background:var(--charcoal);
+    padding:90px 0;
+    text-align:center;
+}
+
+.dir-cta h2{
+    font-family:'Cormorant Garamond', serif;
+    color:white;
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.dir-cta p{
+    color:#d9d4cf;
+    max-width:700px;
+    margin:auto;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:991px){
+
+    .dir-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dir-title{
+        font-size:3rem;
+    }
+
+}
+
+@media(max-width:576px){
+
+    .dir-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dir-title{
+        font-size:2.2rem;
+    }
+
+    .dir-heading h2{
+        font-size:2rem;
+    }
+
+}

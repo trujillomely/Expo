@@ -1,0 +1,463 @@
+/* ========================================
+   ABOUT - ARCO SEGUROS
+   Diseño basado en el mockup de referencia
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary:      #6f5e54;
+    --primary-dark: #3d302a;
+    --accent:       #ece6e1;
+    --bg:           #faf8f6;
+    --card:         #ffffff;
+    --text:         #403833;
+    --muted:        #7f7772;
+    --border:       #e7dfd8;
+    --gold:         #b39d8d;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: #fff;
+    margin: 0;
+}
+
+.section-space { padding: 100px 0; }
+
+/* ========================================
+   HERO
+======================================== */
+
+.page-hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background:
+        url('../img/Proyecto nuevo (2).png') center center / cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30,20,16,.72) 0%, rgba(30,20,16,.38) 100%);
+}
+
+.page-kicker {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    line-height: 1.08;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 20px;
+}
+
+.page-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: rgba(255,255,255,.80);
+    margin: 0;
+}
+
+/* ========================================
+   MISIÓN / VISIÓN
+======================================== */
+
+.mv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 44px 40px 40px;
+    height: 100%;
+    transition: box-shadow .3s;
+}
+
+.mv-card:hover {
+    box-shadow: 0 16px 40px rgba(0,0,0,.07);
+}
+
+.mv-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.mv-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 16px;
+}
+
+.mv-text {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 15px;
+    margin: 0 0 28px;
+}
+
+.mv-link {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color .2s, border-color .2s;
+}
+
+.mv-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ========================================
+   HISTORIA
+======================================== */
+
+.historia-section {
+    background: var(--bg);
+}
+
+.historia-img-wrap {
+    overflow: hidden;
+    border-radius: 2px;
+    aspect-ratio: 4/5;
+}
+
+.historia-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.historia-img-wrap:hover img {
+    transform: scale(1.04);
+}
+
+.historia-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 28px;
+}
+
+.historia-copy {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+/* ========================================
+   VALORES
+======================================== */
+
+.valores-section {
+    background: #fff;
+}
+
+.block-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 14px;
+}
+
+.title-rule {
+    width: 44px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+}
+
+.block-lead {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.valor-card {
+    border: 1px solid var(--border);
+    padding: 44px 32px;
+    text-align: center;
+    height: 100%;
+    background: #fff;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.valor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.07);
+}
+
+.valor-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin: 0 auto 20px;
+}
+
+.valor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 14px;
+}
+
+.valor-copy {
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ========================================
+   EQUIPO
+======================================== */
+
+.equipo-section {
+    background: var(--bg);
+}
+
+.team-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow .3s, transform .3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.09);
+}
+
+.team-photo-wrap {
+    aspect-ratio: 3/4;
+    background: var(--accent);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-photo-wrap--wide {
+    aspect-ratio: 4/3;
+}
+
+.team-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.team-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--primary);
+    background: linear-gradient(135deg, var(--accent) 0%, #ddd4cc 100%);
+}
+
+.team-info {
+    padding: 14px 16px 18px;
+    background: #fff;
+}
+
+.team-role {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 4px;
+}
+
+.team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+/* ========================================
+   ÚNETE
+======================================== */
+
+.join-section {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 0;
+}
+
+.join-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 12px;
+}
+
+.join-copy {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.btn-join {
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 14px 34px;
+    border-radius: 0;
+    border: 2px solid var(--primary-dark);
+    transition: background .25s, color .25s;
+}
+
+.btn-join:hover {
+    background: transparent;
+    color: var(--primary-dark);
+}
+
+/* ========================================
+   CTA
+======================================== */
+
+.cta-section {
+    background: var(--primary-dark);
+    padding: 90px 0;
+}
+
+.cta-inner {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 18px;
+    line-height: 1.1;
+}
+
+.cta-copy {
+    color: rgba(255,255,255,.65);
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 0 0 36px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-cta-outline {
+    border: 1px solid rgba(255,255,255,.45);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 14px 32px;
+    border-radius: 0;
+    background: transparent;
+    transition: background .25s, border-color .25s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-cta-outline:hover {
+    background: rgba(255,255,255,.1);
+    border-color: rgba(255,255,255,.7);
+    color: #fff;
+}
+
+.btn-cta-fill {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 14px 32px;
+    border-radius: 0;
+    transition: background .25s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-cta-fill:hover {
+    background: rgba(255,255,255,.22);
+    color: #fff;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 991px) {
+    .page-title { font-size: 48px; }
+    .block-title, .historia-title { font-size: 38px; }
+    .cta-title { font-size: 38px; }
+    .mv-card { padding: 32px 28px; }
+}
+
+@media (max-width: 767px) {
+    .page-title { font-size: 38px; }
+    .section-space { padding: 70px 0; }
+    .page-hero { min-height: 460px; }
+    .historia-img-wrap { aspect-ratio: 16/9; }
+    .join-title { font-size: 30px; }
+    .cta-title { font-size: 30px; }
+    .btn-join { width: 100%; text-align: center; }
+}

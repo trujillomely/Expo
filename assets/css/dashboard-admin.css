@@ -1,0 +1,403 @@
+/* =================================================================
+   dashboard-admin.css — Arco Seguros
+   Estilos EXCLUSIVOS del contenido del dashboard (cards, grids…)
+   El layout (sidebar, topbar, dash-main) vive en panel.css
+   ================================================================= */
+
+/* ── Área de contenido ─────────────────────────────────────────── */
+.dash-content {
+    padding: 28px 28px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.content-header h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+.content-header p {
+    font-size: .875rem;
+    color: var(--arco-siena);
+    margin-top: 3px;
+}
+
+/* ── KPI cards ─────────────────────────────────────────────────── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.kpi-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.kpi-icon {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.kpi-icon.lino    { background: var(--arco-lino);  color: var(--arco-siena); }
+.kpi-icon.perla   { background: var(--arco-perla); color: var(--arco-pizarra); }
+.kpi-icon.dorado  { background: #fef3cd;           color: #b45309; }
+.kpi-icon.pizarra { background: rgba(74,74,82,.1); color: var(--arco-pizarra); }
+
+.kpi-body { flex: 1; }
+
+.kpi-label {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--arco-siena);
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+    line-height: 1;
+}
+
+.kpi-delta {
+    font-size: .77rem;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kpi-delta.up   { color: #16a34a; }
+.kpi-delta.down { color: #dc2626; }
+
+/* ── Fila de gráficas ──────────────────────────────────────────── */
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 16px;
+}
+
+.chart-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.chart-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.chart-card-title {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--arco-carbon);
+}
+
+.chart-year-badge {
+    font-size: .75rem;
+    background: var(--arco-lino);
+    color: var(--arco-siena);
+    border-radius: 6px;
+    padding: 3px 10px;
+    border: 1px solid var(--arco-perla);
+    cursor: pointer;
+}
+
+.donut-wrap {
+    position: relative;
+    max-width: 180px;
+    margin: 0 auto 18px;
+}
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-center .dc-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+.donut-center .dc-lbl {
+    font-size: .68rem;
+    color: var(--arco-siena);
+}
+
+.legend-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .82rem;
+}
+
+.legend-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--arco-pizarra);
+}
+
+.legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-pct {
+    font-weight: 600;
+    color: var(--arco-carbon);
+    font-size: .8rem;
+}
+
+/* ── Grid inferior ─────────────────────────────────────────────── */
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.panel-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.panel-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.panel-card-title {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--arco-carbon);
+}
+
+/* Accesos rápidos */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.quick-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--arco-perla);
+    background: var(--arco-blanco);
+    text-decoration: none;
+    color: var(--arco-pizarra);
+    font-size: .75rem;
+    text-align: center;
+    transition: border-color var(--trans), box-shadow var(--trans), background var(--trans);
+    cursor: pointer;
+}
+
+.quick-item:hover {
+    border-color: var(--arco-siena);
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(140,123,110,.15);
+}
+
+.quick-item i {
+    font-size: 1.4rem;
+    color: var(--arco-siena);
+}
+
+/* Vencimientos */
+.venc-list { display: flex; flex-direction: column; gap: 12px; }
+
+.venc-item { display: flex; align-items: center; gap: 12px; }
+
+.venc-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--arco-lino);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--arco-siena);
+    font-size: .95rem;
+    flex-shrink: 0;
+}
+
+.venc-info { flex: 1; min-width: 0; }
+
+.venc-pol  { font-size: .8rem; font-weight: 600; color: var(--arco-carbon); }
+.venc-name { font-size: .75rem; color: var(--arco-siena); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.venc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+
+.venc-tipo  { font-size: .72rem; color: var(--arco-pizarra); white-space: nowrap; }
+
+.venc-badge {
+    font-size: .68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.venc-badge.urgent { background: #ef4444; }
+.venc-badge.soon   { background: #f59e0b; }
+.venc-badge.ok     { background: #10b981; }
+
+.venc-link {
+    display: block;
+    margin-top: 14px;
+    font-size: .8rem;
+    color: var(--arco-siena);
+    text-decoration: none;
+    border-top: 1px solid var(--arco-perla);
+    padding-top: 12px;
+    transition: color var(--trans);
+}
+.venc-link:hover { color: var(--arco-carbon); }
+
+/* Actividad reciente */
+.activity-list { display: flex; flex-direction: column; gap: 14px; }
+.activity-item { display: flex; gap: 12px; }
+
+.activity-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    flex-shrink: 0;
+}
+
+.activity-icon.green  { background: #dcfce7; color: #16a34a; }
+.activity-icon.amber  { background: #fef3cd; color: #b45309; }
+.activity-icon.blue   { background: #dbeafe; color: #2563eb; }
+.activity-icon.purple { background: #f3e8ff; color: #9333ea; }
+
+.activity-body { flex: 1; }
+
+.activity-title { font-size: .82rem; font-weight: 600; color: var(--arco-carbon); }
+.activity-desc  { font-size: .75rem; color: var(--arco-siena); margin-top: 2px; line-height: 1.4; }
+.activity-time  { font-size: .7rem; color: rgba(74,74,82,.55); margin-top: 2px; }
+
+.activity-link {
+    display: block;
+    margin-top: 14px;
+    font-size: .8rem;
+    color: var(--arco-siena);
+    text-decoration: none;
+    border-top: 1px solid var(--arco-perla);
+    padding-top: 12px;
+    transition: color var(--trans);
+}
+.activity-link:hover { color: var(--arco-carbon); }
+
+/* ── Resumen financiero ────────────────────────────────────────── */
+.fin-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.fin-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.fin-label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--arco-siena);
+    margin-bottom: 8px;
+}
+
+.fin-value { font-size: 1.15rem; font-weight: 700; color: var(--arco-carbon); }
+
+.fin-delta {
+    font-size: .75rem;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.fin-delta.up   { color: #16a34a; }
+.fin-delta.down { color: #dc2626; }
+
+.section-heading {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--arco-pizarra);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .kpi-grid   { grid-template-columns: repeat(2, 1fr); }
+    .charts-row { grid-template-columns: 1fr 1fr; }
+    .charts-row > *:last-child { grid-column: span 2; }
+    .lower-grid { grid-template-columns: 1fr 1fr; }
+    .lower-grid > *:first-child { grid-column: span 2; }
+    .fin-grid   { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .dash-content { padding: 18px 16px 36px; }
+    .kpi-grid     { grid-template-columns: 1fr 1fr; }
+    .charts-row   { grid-template-columns: 1fr; }
+    .charts-row > *:last-child { grid-column: auto; }
+    .lower-grid   { grid-template-columns: 1fr; }
+    .lower-grid > *:first-child { grid-column: auto; }
+    .quick-grid   { grid-template-columns: repeat(5, 1fr); }
+    .fin-grid     { grid-template-columns: repeat(2, 1fr); }
+}

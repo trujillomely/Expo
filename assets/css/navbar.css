@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --font-body: 'Jost', sans-serif;
+    --font-display: 'Cormorant Garamond', serif;
+    --dorado: #f2bf4a;
+    --dorado-hover: #e1a82b;
+    --trans: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --lino-puro: #f1ebe1;
+    --carbon-oxford: #1c1c1e;
+    --gris-pizarra: #4a4a52;
+    --siena-tostada: #8c7b6e;
+    --nav-link-color: #3a3a3f;
+    --nav-login-bg: #5c4a3a;
+    --nav-login-bg-hover: #3e3028;
+    --nav-login-color: #ffffff;
+}
+
+/* ─── Base navbar ─────────────────────────────────────── */
+.site-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(140, 123, 110, .15);
+    font-family: var(--font-body);
+    min-height: 5rem;
+    padding: .6rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 1px 12px rgba(28, 28, 30, .06);
+}
+
+.nav-container {
+    align-items: center;
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ─── Logo ────────────────────────────────────────────── */
+.nav-logo {
+    align-items: center;
+    display: inline-flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    display: block;
+    max-height: 52px;
+    max-width: 220px;
+    object-fit: contain;
+    width: auto;
+}
+
+/* ─── Nav links — centered ────────────────────────────── */
+.navbar-collapse {
+    flex-grow: 1;
+}
+
+.nav-links {
+    align-items: center;
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ─── Individual links ────────────────────────────────── */
+.site-navbar .nav-link {
+    color: var(--nav-link-color);
+    font-size: .88rem;
+    font-weight: 400;
+    letter-spacing: .055em;
+    padding: .6rem 1rem;
+    position: relative;
+    text-transform: none;
+    transition: color var(--trans);
+}
+
+.site-navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: .3rem;
+    left: 1rem;
+    right: 1rem;
+    height: 1px;
+    background: var(--siena-tostada);
+    transform: scaleX(0);
+    transition: transform var(--trans);
+    transform-origin: left center;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+    color: var(--carbon-oxford);
+}
+
+.site-navbar .nav-link:hover::after,
+.site-navbar .nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+/* Active state: la clase "active" muestra subrayado permanente */
+.site-navbar .nav-link.active {
+    color: var(--carbon-oxford);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.site-navbar .nav-link.active::after {
+    display: none;
+}
+
+/* ─── Login button ────────────────────────────────────── */
+.site-navbar .nav-login {
+    background: var(--nav-login-bg);
+    border-radius: .38rem;
+    color: var(--nav-login-color) !important;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    margin-left: 1.5rem;
+    padding: .62rem 1.35rem;
+    transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.site-navbar .nav-login::after {
+    display: none !important;
+}
+
+.site-navbar .nav-login:hover,
+.site-navbar .nav-login:focus {
+    background: var(--nav-login-bg-hover);
+    box-shadow: 0 4px 14px rgba(60, 40, 24, .22);
+    color: var(--nav-login-color) !important;
+    transform: translateY(-1px);
+}
+
+/* ─── Mobile toggler ──────────────────────────────────── */
+.nav-toggler {
+    border: 1px solid rgba(140, 123, 110, .3);
+    border-radius: .4rem;
+    padding: .42rem .6rem;
+    margin-left: auto;
+}
+
+.nav-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(242, 191, 74, .25);
+    outline: none;
+}
+
+.site-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2828, 28, 30, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ─── Mobile collapse ─────────────────────────────────── */
+@media (max-width: 991.98px) {
+    .site-navbar {
+        min-height: 4.4rem;
+    }
+
+    .site-navbar .navbar-collapse {
+        background: #ffffff;
+        border-top: 1px solid rgba(140, 123, 110, .14);
+        margin-top: .7rem;
+        padding: .6rem 0 1rem;
+    }
+
+    .nav-links {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        justify-content: flex-start;
+    }
+
+    .site-navbar .nav-link {
+        padding: .75rem .25rem;
+        width: 100%;
+    }
+
+    .site-navbar .nav-link::after {
+        left: .25rem;
+        right: .25rem;
+    }
+
+    .site-navbar .nav-login {
+        margin: .7rem 0 0;
+        padding: .75rem 1.25rem;
+        display: inline-flex;
+        justify-content: center;
+        width: fit-content;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .nav-logo img {
+        max-height: 46px;
+        max-width: 180px;
+    }
+}
+
+
+           /*------------ pages.css --------*/
+           
+           
+/* assets/css/pages.css */
+
+/* --- Estilos específicos de la página de Servicios --- */
+
+.hero-services {
+    /* Fondo con degradado oscuro y imagen de fondo */
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), 
+                url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=2000') center/cover no-repeat;
+    padding: 160px 0 100px;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.badge-arco {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-block;
+}
+
+.service-card {
+    background: #fff;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.service-card .card-img-top {
+    height: 240px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-body {
+    padding: 2rem !important; /* Sobreescribimos padding de bootstrap */
+}
+
+.service-icon {
+    width: 42px;
+    height: 42px;
+    background-color: #e30613; /* Color rojo marca */
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.service-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0;
+}
+
+.text-muted {
+    color: #6c757d !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.list-unstyled li {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.btn-service {
+    border: 1px solid #333;
+    color: #333;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-service:hover {
+    background-color: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+/* Ajustes para la sección final */
+.service-note {
+    background-color: #f8f9fa; /* Gris muy claro */
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.page-kicker {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e30613;
+    margin-bottom: 10px;
+}
+
+.section-copy {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Responsividad básica adicional */
+@media (max-width: 768px) {
+    .hero-services {
+        padding: 100px 0 60px;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .service-card .card-img-top {
+        height: 200px;
+    }
+}
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           

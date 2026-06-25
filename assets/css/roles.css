@@ -1,0 +1,563 @@
+/* =================================================================
+   roles.css — Arco Seguros · Gestión de Roles
+   ================================================================= */
+
+/* ── Encabezado de página ──────────────────────────────────────── */
+.roles-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.roles-page-header-text h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+    margin-bottom: 3px;
+}
+
+.roles-page-header-text p {
+    font-size: .82rem;
+    color: var(--arco-siena);
+}
+
+.btn-agregar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--arco-carbon);
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--trans);
+    flex-shrink: 0;
+}
+
+.btn-agregar:hover { background: var(--arco-pizarra); }
+
+/* ── Stats ─────────────────────────────────────────────────────── */
+.roles-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.rstat-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.rstat-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--arco-lino);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--arco-siena);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.rstat-label {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--arco-siena);
+    margin-bottom: 4px;
+}
+
+.rstat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+/* ── Cards de roles ────────────────────────────────────────────── */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.rol-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: box-shadow var(--trans), border-color var(--trans);
+}
+
+.rol-card:hover {
+    border-color: var(--arco-siena);
+    box-shadow: 0 4px 20px rgba(140,123,110,.14);
+}
+
+.rol-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rol-card-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.rol-card-icon.admin    { background: #f0fdf4; color: #166534; }
+.rol-card-icon.gerente  { background: #eff6ff; color: #1d4ed8; }
+.rol-card-icon.senior   { background: #fdf4ff; color: #7e22ce; }
+.rol-card-icon.agente   { background: #fff7ed; color: #c2410c; }
+.rol-card-icon.visual   { background: var(--arco-lino); color: var(--arco-siena); }
+.rol-card-icon.cliente  { background: #f0fdf4; color: #0f766e; }
+
+.rol-card-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.rol-action-btn {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--arco-perla);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    color: var(--arco-pizarra);
+    transition: background var(--trans), color var(--trans);
+}
+
+.rol-action-btn:hover { background: var(--arco-lino); color: var(--arco-carbon); }
+.rol-action-btn.danger:hover { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+
+.rol-card-name {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+.rol-card-desc {
+    font-size: .8rem;
+    color: var(--arco-siena);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.rol-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--arco-perla);
+}
+
+.rol-users-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    color: var(--arco-pizarra);
+}
+
+.rol-users-count i { color: var(--arco-siena); }
+
+.rol-badge-card {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.rol-badge-card.activo   { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.rol-badge-card.inactivo { background: var(--arco-lino); color: var(--arco-siena); border-color: var(--arco-perla); }
+
+/* ── Tabla de roles ────────────────────────────────────────────── */
+.roles-table-card {
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.roles-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--arco-perla);
+    gap: 12px;
+}
+
+.roles-table-title {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+.roles-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--arco-blanco);
+    border: 1px solid var(--arco-perla);
+    border-radius: 8px;
+    padding: 7px 12px;
+    width: 220px;
+}
+
+.roles-search i { color: var(--arco-siena); font-size: .9rem; }
+
+.roles-search input {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: .82rem;
+    color: var(--arco-carbon);
+    width: 100%;
+    font-family: inherit;
+}
+
+.roles-search input::placeholder { color: var(--arco-siena); }
+
+.roles-table-wrap { overflow-x: auto; }
+
+.roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.roles-table thead tr { border-bottom: 1px solid var(--arco-perla); }
+
+.roles-table th {
+    padding: 11px 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--arco-siena);
+    text-align: left;
+    background: var(--arco-blanco);
+    white-space: nowrap;
+}
+
+.roles-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--arco-perla);
+    font-size: .875rem;
+    color: var(--arco-carbon);
+    vertical-align: middle;
+}
+
+.roles-table tbody tr:last-child td { border-bottom: none; }
+.roles-table tbody tr:hover td { background: #fafaf9; }
+
+/* Ícono de rol en tabla */
+.rt-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    flex-shrink: 0;
+}
+
+.rt-icon.admin   { background: #f0fdf4; color: #166534; }
+.rt-icon.gerente { background: #eff6ff; color: #1d4ed8; }
+.rt-icon.senior  { background: #fdf4ff; color: #7e22ce; }
+.rt-icon.agente  { background: #fff7ed; color: #c2410c; }
+.rt-icon.visual  { background: var(--arco-lino); color: var(--arco-siena); }
+.rt-icon.cliente { background: #f0fdf4; color: #0f766e; }
+
+.rt-name-cell { display: flex; align-items: center; gap: 12px; }
+
+.rt-name   { font-weight: 600; font-size: .875rem; color: var(--arco-carbon); }
+.rt-id     { font-size: .72rem; color: var(--arco-siena); }
+
+/* Permisos resumen */
+.perms-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.perm-chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 600;
+    background: var(--arco-lino);
+    color: var(--arco-pizarra);
+    border: 1px solid var(--arco-perla);
+    white-space: nowrap;
+}
+
+.perm-chip.more {
+    background: var(--arco-perla);
+    color: var(--arco-siena);
+}
+
+/* Acciones en tabla */
+.rt-action-wrap { position: relative; display: inline-block; }
+
+.rt-actions-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--arco-pizarra);
+    font-size: 1.2rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background var(--trans);
+    display: flex;
+    align-items: center;
+}
+
+.rt-actions-btn:hover { background: var(--arco-lino); }
+
+.rt-dropdown {
+    display: none;
+    position: absolute;
+    right: 0; top: calc(100% + 4px);
+    background: #fff;
+    border: 1px solid var(--arco-perla);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(28,28,30,.12);
+    min-width: 148px;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.rt-dropdown.open { display: block; }
+
+.rt-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    font-size: .82rem;
+    color: var(--arco-carbon);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--trans);
+    font-family: inherit;
+}
+
+.rt-dropdown button:hover { background: var(--arco-blanco); }
+.rt-dropdown button.danger { color: #dc2626; }
+.rt-dropdown button.danger:hover { background: #fee2e2; }
+
+/* ── Modal ─────────────────────────────────────────────────────── */
+.rm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,30,.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.rm-modal-overlay.open { display: flex; }
+
+.rm-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(28,28,30,.18);
+}
+
+.rm-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px 18px;
+    border-bottom: 1px solid var(--arco-perla);
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 2;
+}
+
+.rm-modal-header h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--arco-carbon);
+}
+
+.rm-modal-close {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--arco-perla);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--arco-pizarra);
+    font-size: 1rem;
+    transition: background var(--trans);
+}
+
+.rm-modal-close:hover { background: var(--arco-lino); }
+
+.rm-modal-body { padding: 24px 26px; }
+
+.rm-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.rm-form-group:last-child { margin-bottom: 0; }
+
+.rm-form-group label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--arco-pizarra);
+}
+
+.rm-form-group input,
+.rm-form-group select,
+.rm-form-group textarea {
+    padding: 10px 13px;
+    border: 1px solid var(--arco-perla);
+    border-radius: 9px;
+    font-size: .875rem;
+    color: var(--arco-carbon);
+    background: #fff;
+    transition: border-color var(--trans), box-shadow var(--trans);
+    font-family: inherit;
+    resize: vertical;
+}
+
+.rm-form-group input:focus,
+.rm-form-group select:focus,
+.rm-form-group textarea:focus {
+    outline: none;
+    border-color: var(--arco-siena);
+    box-shadow: 0 0 0 3px rgba(140,123,110,.12);
+}
+
+/* Checkboxes de permisos */
+.perms-check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.perm-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--arco-perla);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--trans), border-color var(--trans);
+    font-size: .82rem;
+    color: var(--arco-pizarra);
+    user-select: none;
+}
+
+.perm-check-item:hover { background: var(--arco-lino); }
+
+.perm-check-item input[type="checkbox"] { accent-color: var(--arco-siena); width: 15px; height: 15px; }
+
+.rm-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 26px 22px;
+    border-top: 1px solid var(--arco-perla);
+}
+
+.btn-cancelar {
+    padding: 10px 20px;
+    border-radius: 9px;
+    border: 1px solid var(--arco-perla);
+    background: #fff;
+    font-size: .875rem;
+    color: var(--arco-pizarra);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background var(--trans);
+}
+
+.btn-cancelar:hover { background: var(--arco-blanco); }
+
+.btn-guardar {
+    padding: 10px 22px;
+    border-radius: 9px;
+    border: none;
+    background: var(--arco-carbon);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background var(--trans);
+}
+
+.btn-guardar:hover { background: var(--arco-pizarra); }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+    .roles-stats { grid-template-columns: 1fr 1fr; }
+    .roles-grid  { grid-template-columns: 1fr; }
+    .perms-check-grid { grid-template-columns: 1fr; }
+    .roles-page-header { flex-direction: column; align-items: stretch; }
+    .btn-agregar { justify-content: center; }
+    .roles-search { width: 100%; }
+    .roles-table-header { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 480px) {
+    .roles-stats { grid-template-columns: 1fr; }
+}
